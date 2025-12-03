@@ -5,6 +5,8 @@ git remote add origin https://github.com/jngbnss/console-racingcar.git
 git branch -M main
 git push -u origin main
 
+ Console.readLine();
+Randoms.pickNumberInRange(0, 9)
 
 
 git pull
