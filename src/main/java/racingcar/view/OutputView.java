@@ -1,13 +1,27 @@
 package racingcar.view;
 
+import java.util.stream.Collectors;
+import racingcar.model.Car;
+import java.util.List;
+
 public class OutputView {
-    public void inputRacingCarNamePrompt(){
-        System.out.println("경주할 자동차 이름을 입력하세요.(쉼표로 구분)");
+
+    public void printResultHeader() {
+        System.out.println("\n실행 결과");
     }
-    public void inputRacingRoundPrompt(){
-        System.out.println("시도할 횟수는 몇 회인가요?");
+
+    public void printRound(List<Car> cars) {
+        for (Car car : cars) {
+            System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()));
+        }
+        System.out.println();
     }
-    public void podium(String result){
-        System.out.println("최종 우승자 : "+result);
+
+    public void printWinners(List<Car> winners) {
+        String result = winners.stream()
+                .map(Car::getName)
+                .collect(Collectors.joining(", "));
+
+        System.out.println("최종 우승자 : " + result);
     }
 }

@@ -1,13 +1,44 @@
 package racingcar.model;
 
-import static java.lang.Integer.parseInt;
+import racingcar.exception.ErrorMessage;
 
-import camp.nextstep.edu.missionutils.Randoms;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.Map.Entry;
+public class Car {
+    private final String name;
+    private int position;
+    //기능 자동차 이름 입력받기
 
-public class Racing {
+    public Car(String name) {
+        // 검증을 진행할까?
+        validate(name);
+        this.name = name;
+        this.position = 0;
+    }
+
+    private void validate(String name){
+        if(name==null||name.isBlank()){
+            throw new IllegalArgumentException(ErrorMessage.EMPTY_CAR_NAME.message());
+        }
+        if(name.length()>5){
+            throw new IllegalArgumentException(ErrorMessage.CAR_NAME_TOO_LONG.message());
+        }
+
+    }
+    public void move(int random){
+        if(random>=4){
+            position++;
+        }
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getPosition() {
+        return position;
+    }
+}
+
+    /*
     private String inputCarNames;
     private int inputRounds;
     private int maximum=0;
@@ -66,4 +97,4 @@ public class Racing {
         String finalResult = result.substring(0, result.length() - 1);
         return finalResult;
     }
-}
+*/

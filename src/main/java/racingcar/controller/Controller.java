@@ -1,30 +1,39 @@
 package racingcar.controller;
 
-import camp.nextstep.edu.missionutils.Console;
-import racingcar.model.Racing;
+
+import java.util.List;
+import racingcar.input.InputHandler;
+import racingcar.model.Car;
+import racingcar.model.RacingGame;
+import racingcar.util.RandomNumberGenerator;
 import racingcar.view.OutputView;
 
 public class Controller {
-    OutputView outputView = new OutputView();
+    private final InputHandler inputHandler;
+    private final RandomNumberGenerator randomNumberGenerator;
+    private final OutputView outputView;
+
+    public Controller(InputHandler inputHandler, RandomNumberGenerator randomNumberGenerator, OutputView outputView) {
+        this.inputHandler = inputHandler;
+        this.randomNumberGenerator = randomNumberGenerator;
+        this.outputView = outputView;
+    }
+
     public void run(){
-        //경주할 자동차 이름 입력(쉼표로 구분)
-        outputView.inputRacingCarNamePrompt();
-        //입력값받기
-        String inputCarNames = Console.readLine();
-        // 시도할 횟수 묻기
-        outputView.inputRacingRoundPrompt();
-        // 입력받기
-        String inputRoundsStr = Console.readLine();
-        int inputRounds = Integer.parseInt(inputRoundsStr);
+        List<Car> cars = inputHandler.readCars();
+        int tryCount = inputHandler.readTryCount();
 
-        //검증 다하고
+        RacingGame game = new RacingGame(cars);
+        
+        outputView.printResultHeader();
 
-        // 실행결과 한 횟수마다 진행
-        Racing racing = new Racing(inputCarNames, inputRounds);
-        racing.race();
+        for (int i = 0; i < tryCount; i++) {
+            List<Integer> randomValues = cars.stream().map(car -> randomNumberGenerator.generate()).toList();
 
-        //최종우승자 발표
-        racing.podium();
+            game.race(randomValues);
+            outputView.printRound(cars);
 
+        }
+        outputView.printWinners(game.findWinners());
     }
 }
